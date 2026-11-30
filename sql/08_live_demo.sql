@@ -1,0 +1,12 @@
+BEGIN;
+SELECT * FROM inventory_report WHERE wine_id=1;
+CALL restock(1,10);
+CALL place_order(1,1,3);
+SELECT * FROM sales_summary ORDER BY order_id DESC LIMIT 1;
+SELECT * FROM inventory_report WHERE wine_id=1;
+UPDATE order_items SET quantity=5 WHERE order_id=(SELECT max(order_id) FROM orders) AND wine_id=1;
+SELECT * FROM inventory_report WHERE wine_id=1;
+DELETE FROM order_items WHERE order_id=(SELECT max(order_id) FROM orders) AND wine_id=1;
+SELECT * FROM inventory_report WHERE wine_id=1;
+SELECT * FROM inventory_audit ORDER BY audit_id DESC LIMIT 5;
+ROLLBACK;

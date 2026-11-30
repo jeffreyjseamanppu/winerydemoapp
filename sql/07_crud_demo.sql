@@ -1,0 +1,12 @@
+BEGIN;
+INSERT INTO customers(name,email) VALUES('Demo Guest','demo@example.com');
+INSERT INTO suppliers(name) VALUES('Demo Supplier');
+INSERT INTO wines(supplier_id,name,style,price,stock) SELECT supplier_id,'Demo Wine','Red',20,10 FROM suppliers WHERE name='Demo Supplier';
+UPDATE customers SET name='Updated Guest' WHERE email='demo@example.com';
+UPDATE wines SET price=22 WHERE name='Demo Wine';
+UPDATE suppliers SET name='Updated Supplier' WHERE name='Demo Supplier';
+SELECT * FROM wines WHERE name='Demo Wine';
+DELETE FROM wines WHERE name='Demo Wine';
+DELETE FROM suppliers WHERE name='Updated Supplier';
+DELETE FROM customers WHERE email='demo@example.com';
+ROLLBACK;

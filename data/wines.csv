@@ -1,0 +1,9 @@
+wine_id,supplier_id,name,style,price,stock
+1,1,Cabernet Sauvignon,Red,28,100
+2,1,Merlot,Red,25,100
+3,2,Riesling,White,22,100
+4,2,Chardonnay,White,24,100
+5,3,Black Raspberry,Fruit,23,100
+6,3,Pear,Fruit,21,100
+7,1,Syrah,Red,30,100
+8,2,Rose Blend,Rose,22,100
